@@ -8,7 +8,7 @@ Minimal, zero-dependency **Python** and **Node.js** CLI/SDK for **Alibaba `happy
 
 ---
 
-## Live Pricing Comparison (`2026-12-18`)
+## Live Pricing Comparison (`2026-12-22`)
 
 | Resolution | Native Audio | ModelPop AI (`happywan`) | 5s Clip | 15s Clip | 30s Single-Pass | 45s Single-Pass |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -16,7 +16,29 @@ Minimal, zero-dependency **Python** and **Node.js** CLI/SDK for **Alibaba `happy
 | **`720P`** | Included (`$0`) | **`$0.056/s`** | **`$0.28`** | `$0.84` | `$1.68` | `$2.52` |
 | **`1080P`** | Included (`$0`) | **`$0.112/s`** | **`$0.56`** | `$1.68` | `$3.36` | `$5.04` |
 
-*(Compare `720P` `$0.056/s` vs `$0.10/s` on Alibaba Cloud International / third-party hosts — **44% lower** with `0%` top-up fee, `$0/month` subscription, and `$5` minimum prepaid USD. Daily open-source tracker: [modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks))*
+*(Compare `720P` `$0.056/s` vs `$0.10/s` on Alibaba Cloud International / third-party hosts — **44% lower** with `0%` top-up fee, `$0/month` subscription, and `$5` minimum prepaid USD via **Waffo Pancake MoR** — Visa, Mastercard, AMEX, Apple Pay, Google Pay, Alipay, WeChat Pay & local wallets. Consumed API credits are strictly non-refundable; remaining unused prepaid balance is refundable within 14 calendar days. Daily open-source tracker: [modelpop-ai/benchmarks](https://github.com/modelpop-ai/benchmarks))*
+
+---
+
+## Copy-Ready `cURL` — 45s Multi-Shot Single-Pass Video (`POST /v1/videos`)
+
+```bash
+curl -sS -X POST https://modelpop.dev/v1/videos \
+  -H "Authorization: Bearer $MODELPOP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: happywan-45s-$(date +%s)" \
+  -d '{
+    "model": "happywan",
+    "prompt": "Cinematic 45-second single-pass short film with native audio. [0-12s] Wide tracking shot through a rain-slicked Tokyo alleyway at dusk as a courier walks past glowing ramen lanterns, steady rain and distant street hum. [12-28s] Medium close-up at a red vending machine as she checks a glowing watch and says calmly: \"Package secured, moving to sector four.\" Mechanical click and soft neon buzz. [28-45s] Fast steadicam tracking shot sprinting down a covered arcade toward a sunlit harbour terrace as rain clears, footsteps splashing and ferry horn in the distance.",
+    "resolution": "1080P",
+    "duration": 45,
+    "ratio": "16:9",
+    "audio": true,
+    "output_format": "mp4"
+  }'
+```
+
+Poll `GET https://modelpop.dev/v1/videos/<task_id>` every `10s` until `status` is `completed`, then fetch `video_url` (or `GET /v1/videos/<task_id>/content`). Tip: draft first at `"resolution": "480P"` (`$1.26` for 45s) before rendering final `"1080P"` (`$5.04` for 45s).
 
 ---
 
@@ -31,7 +53,7 @@ Minimal, zero-dependency **Python** and **Node.js** CLI/SDK for **Alibaba `happy
 ## Quick Start — Python (Zero External Dependencies)
 
 ```bash
-export MODELPOP_API_KEY="sk-your-key"   # Create at https://modelpop.dev ($5 min prepaid, Card / Apple Pay / Alipay)
+export MODELPOP_API_KEY="sk-your-key"   # Create at https://modelpop.dev ($5 min prepaid, Card / Apple Pay / Google Pay / Alipay / WeChat Pay)
 
 # 1. Draft a 10-second 480P clip with native audio ($0.28 total)
 python happywan.py \
@@ -63,34 +85,14 @@ node happywan.mjs \
   --out bamboo_15s.mp4
 ```
 
-## Minimal `curl` Example
-
-```bash
-curl -sS -X POST https://modelpop.dev/v1/videos \
-  -H "Authorization: Bearer $MODELPOP_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: happywan-demo-$(date +%s)" \
-  -d '{
-    "model": "happywan",
-    "prompt": "Single-take 10-second camera glide through a misty bamboo forest at dawn, natural wind and birdsong.",
-    "resolution": "480P",
-    "duration": 10,
-    "ratio": "16:9",
-    "audio": true,
-    "output_format": "mp4"
-  }'
-```
-
----
-
 ## Ecosystem Integrations (All MIT Open-Source)
 
 - **Complete HappyWan (Wan 4) Pricing & Engineering Guide:** https://modelpop.dev/blog/how-to-use-happywan-wan-4-video-api-2026
 - **HappyWan vs Seedance 2.5 Cost Breakdown:** https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026
-- **ComfyUI Custom Nodes (`comfyui-modelpop`):** https://github.com/modelpop-ai/comfyui-modelpop
-- **n8n Community Node (`n8n-nodes-modelpop`):** https://github.com/modelpop-ai/n8n-nodes-modelpop
-- **Hosted Remote HTTP MCP (`https://modelpop.dev/mcp`):** https://github.com/modelpop-ai/modelpop-mcp-server
-- **Agent Skills (`npx skills add modelpop-ai/skills`):** https://github.com/modelpop-ai/skills
+- **Hosted Remote HTTP MCP (`https://modelpop.dev/mcp`, `v1.1.8` · `mcptry 100/100`, `#1` in Design & Creative) & npm Server:** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Agent Skills (`npx skills add modelpop-ai/skills`, `v1.2.1`):** https://github.com/modelpop-ai/skills
+- **ComfyUI Manager (Official 1-Click Install, `v1.0.2`) & n8n Community Node (`v1.0.4`):** https://github.com/modelpop-ai/comfyui-modelpop · https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Companion Zero-Dependency MIT SDKs:** [`claude-opus-5-6-api`](https://github.com/modelpop-ai/claude-opus-5-6-api) · [`gpt-6-3-astra-api`](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [`seedance-2-6-api`](https://github.com/modelpop-ai/seedance-2-6-api) · [`kling-4-5-api`](https://github.com/modelpop-ai/kling-4-5-api) · [`minimax-h3-api`](https://github.com/modelpop-ai/minimax-h3-api) · [`magi-2-api`](https://github.com/modelpop-ai/magi-2-api) · [`midjourney-rest-api`](https://github.com/modelpop-ai/midjourney-rest-api) · [`nano-banana-3-api`](https://github.com/modelpop-ai/nano-banana-3-api)
 
 ## License
 
