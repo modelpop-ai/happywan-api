@@ -89,9 +89,9 @@ node happywan.mjs \
 
 - **Complete HappyWan (Wan 4) Pricing & Engineering Guide:** https://modelpop.dev/blog/how-to-use-happywan-wan-4-video-api-2026
 - **HappyWan vs Seedance 2.5 Cost Breakdown:** https://modelpop.dev/blog/happywan-vs-seedance-2-5-video-api-pricing-comparison-2026
-- **Hosted Remote HTTP MCP (`https://modelpop.dev/mcp`, `v1.1.8` · `mcptry 100/100`, `#1` in Design & Creative) & npm Server:** https://github.com/modelpop-ai/modelpop-mcp-server
-- **Agent Skills (`npx skills add modelpop-ai/skills`, `v1.2.1`):** https://github.com/modelpop-ai/skills
-- **ComfyUI Manager (Official 1-Click Install, `v1.0.2`) & n8n Community Node (`v1.0.4`):** https://github.com/modelpop-ai/comfyui-modelpop · https://github.com/modelpop-ai/n8n-nodes-modelpop
+- **Hosted Remote HTTP MCP (`https://modelpop.dev/mcp`, `v1.1.10` · `mcptry 100/100`, `#1` in Design & Creative) & npm Server:** https://github.com/modelpop-ai/modelpop-mcp-server
+- **Agent Skills (`npx skills add modelpop-ai/skills`, `v1.2.3`):** https://github.com/modelpop-ai/skills
+- **ComfyUI Manager (Official 1-Click Install, `v1.0.3`) & n8n Community Node (`v1.0.6`):** https://github.com/modelpop-ai/comfyui-modelpop · https://github.com/modelpop-ai/n8n-nodes-modelpop
 - **Companion Zero-Dependency MIT SDKs:** [`claude-opus-5-6-api`](https://github.com/modelpop-ai/claude-opus-5-6-api) · [`gpt-6-3-astra-api`](https://github.com/modelpop-ai/gpt-6-3-astra-api) · [`seedance-2-6-api`](https://github.com/modelpop-ai/seedance-2-6-api) · [`kling-4-5-api`](https://github.com/modelpop-ai/kling-4-5-api) · [`minimax-h3-api`](https://github.com/modelpop-ai/minimax-h3-api) · [`magi-2-api`](https://github.com/modelpop-ai/magi-2-api) · [`midjourney-rest-api`](https://github.com/modelpop-ai/midjourney-rest-api) · [`nano-banana-3-api`](https://github.com/modelpop-ai/nano-banana-3-api)
 
 ## License
